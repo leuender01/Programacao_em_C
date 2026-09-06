@@ -17,7 +17,7 @@ Transport Tcp(const char *tipo, int port)
     else exit(EXIT_FAILURE);                                                                             
 
     int optar = 1;
-    if (setsockopt(new.socket_fd, SOL_SOCKET, SO_REUSEADDR, &optar, sizeof(optar)) < 0) {
+   if (setsockopt(new.socket_fd, SOL_SOCKET, SO_REUSEADDR, &optar, sizeof(optar)) < 0) {
         perror("Erro ao definir SO_REUSEADDR");
         exit(EXIT_FAILURE);
     }

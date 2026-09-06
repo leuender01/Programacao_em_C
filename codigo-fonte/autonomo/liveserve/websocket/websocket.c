@@ -332,10 +332,10 @@ ServerTransport  initserver(void){
     return new;
 }
 
-int websocket_serve(void)
+void* websocket_serve(void *arg)
 {
     ServerTransport websocket = initserver();
-    if(websocket.connection_fd < 0) return -1;
+    if(websocket.connection_fd < 0) return (void *)(intptr_t)-1;
     pthread_t listar_id, output_mensage;
 
     inithash(&clientes_threads);
@@ -398,5 +398,5 @@ int websocket_serve(void)
     pthread_mutex_unlock(&block);
     pthread_join(listar_id, NULL);
     pthread_join(output_mensage, NULL);
-    return 0;
+    return (void *)(intptr_t)0;
 }

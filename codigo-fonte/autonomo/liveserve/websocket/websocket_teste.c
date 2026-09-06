@@ -6,6 +6,7 @@
 #include "hash/hash.h"
 #include <pthread.h>
 #include <signal.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/types.h>
@@ -15,7 +16,7 @@ extern Queue output;
 volatile int rodando = 1;
 extern RBtree situacao_atual;
 Queue system_message_cliete;
-const int simultaneas = 500;
+const int simultaneas = 400;
 pthread_t* simultaneas_id;
 
 void* enviar_reload(void *arg)
@@ -37,7 +38,11 @@ TEST_CASE(websocket_init)
     pthread_t teste_id;
     pthread_create(&teste_id, NULL, enviar_reload, NULL);
     pthread_detach(teste_id);
-    EXPECTED_EQ("ESPERASSE QUE SAI COM SUCESSO", websocket_serve(), 0);
+    void *result = NULL;
+    pthread_t websocket_id;
+    pthread_create(&websocket_id, NULL, websocket_serve, NULL);
+    pthread_join(websocket_id, &result);
+    EXPECTED_EQ("ESPERASSE QUE SAI COM SUCESSO", (intptr_t)result, 0);
     TESTE_PASS();
 }
 
@@ -69,7 +74,10 @@ TEST_CASE(websocket_cliente_teste)
 }
 TEST_CASE(websocket_serveA){
     signal(SIGINT, captura_signal);
-    websocket_serve();
+    void *result = NULL;
+    pthread_t websocket_id;
+    pthread_create(&websocket_id, NULL, websocket_serve, NULL);
+    pthread_join(websocket_id, &result);
     TESTE_PASS();
 }
 

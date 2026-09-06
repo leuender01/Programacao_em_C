@@ -1,7 +1,6 @@
 #include <bits/types/struct_timeval.h>
 #include <errno.h>
 #include <stdint.h>
-#include <stdio.h>
 #include <string.h>
 #include <sys/inotify.h>
 #include <sys/select.h>
@@ -33,7 +32,7 @@ void *monitorar(void *arg)
     char buffer[BUFFER_LEN];
     int fd = inotify_init1(IN_NONBLOCK);
     if(fd < 0) return (void *)(intptr_t) -1;
-    inotify_add_watch(fd, ".", IN_MODIFY | IN_CLOSE_WRITE);
+    inotify_add_watch(fd, ".", IN_MODIFY);
     while(rodando)
     {
         int pronto = aguarda_fd(fd);
@@ -62,7 +61,7 @@ void *monitorar(void *arg)
                     strstr(event->name, ".html") != NULL
                     )
                 {
-                    printf("%s\n", event->name);
+//                    printf("%s\n", event->name);
                     pthread_mutex_lock(&block);
                     Enqueue(&output,"reload", 0);
                     pthread_mutex_unlock(&block);

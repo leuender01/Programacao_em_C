@@ -36,8 +36,8 @@ TEST_CASE(teste_monitorar)
     pthread_t monitor_id, ler_F;
     pthread_create(&monitor_id, NULL, monitorar , NULL);
     pthread_create(&ler_F, NULL, ler_fila , NULL);
-    void *result;
-    pthread_join(monitor_id, result);
+    void *result = NULL;
+    pthread_join(monitor_id, &result);
     EXPECTED_EQ("ESPERASSE QUE RETORNE SUCESSO", (intptr_t)result, 0);
     pthread_join(ler_F, result);
     EXPECTED_EQ("ESPERASSE QUE RETORNE SUCESSO", (intptr_t)result, 0);

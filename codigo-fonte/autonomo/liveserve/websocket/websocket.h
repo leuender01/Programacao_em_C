@@ -22,6 +22,6 @@ typedef  struct {
     
 } CLientTranport;
 
-int websocket_serve(void);
+void *websocket_serve(void *arg);
 
 #endif
