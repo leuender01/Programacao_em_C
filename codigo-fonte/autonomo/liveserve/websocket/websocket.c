@@ -138,7 +138,7 @@ static void enviar_mensagem_websocket(int client_fd, const char *mensagem) {
 
 void *websocket_write(void *arg){
     while(rodando){
-        while(!empytQueue(&output)){
+        if(!empytQueue(&output)){
             struct Queuedata data = Dequeue(&output);
             if(data.socket_fd == 0){
                 pthread_mutex_lock(&block);

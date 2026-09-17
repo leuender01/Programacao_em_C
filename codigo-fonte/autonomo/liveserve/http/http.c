@@ -13,7 +13,7 @@
 #define LOCAL_HOST "0.0.0.0"
 #endif
 
-static int ht_port = 8082;
+static const int ht_port = 8082;
 
 static const char script_injection[] = "<script>const ws = new WebSocket(\'ws:127.0.0.1:8081\');ws.onopen=()=>{console.log(\"Conectado ao WebSocket!\");};ws.onmessage = (event) => {if( event.data === \"reload\"){location.reload();};};ws.onerror=(error)=>{console.log(\"Erro no WebSocket\", error);}; </script>";
 static const char erro404[] = "HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n";

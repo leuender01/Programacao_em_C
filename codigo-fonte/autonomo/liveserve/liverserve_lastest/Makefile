@@ -34,5 +34,10 @@ teste_live: Queue.o Queuen_rumbro.o http.o websocket.o monitorar.o arvore_rumbro
 live_server: Queue.o Queuen_rumbro.o http.o websocket.o monitorar.o arvore_rumbro_negra.o hash.o bin/ captura_signal.o
 	gcc  ./live_server.c Queue.o capturar_signal.o Queuen_rumbro.o http.o websocket.o monitorar.o arvore_rumbro_negra.o hash.o   -o bin/live_server -lcrypto -pthread
 
+exceulte: live_server
+	./bin/live_server
+
+all: exceulte
+
 clean:
 	rm *.o
