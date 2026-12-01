@@ -44,6 +44,8 @@ void prever(Perceptron *p, const double *entradas,  void (*func)(void *z, double
     *out = resultado;
 }
 
+
+
 void treinar(
         Perceptron *p,
         const double **entradas,
@@ -67,9 +69,7 @@ void treinar(
                 p->bies += p->taxa_aprendizado + erros;
                 erros_epoca++;
             }
-        
         }
-        
         if (erros_epoca == 0)
         {
             printf("Convergiu na epoca %d\n", epoca + 1);

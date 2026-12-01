@@ -1,5 +1,6 @@
 #ifndef PERCEPTRON_H
 #define PERCEPTRON_H
+#define NUM_MAXIMO 2
 typedef  struct{
     int size;
     double *pesos;
@@ -7,8 +8,7 @@ typedef  struct{
     double taxa_aprendizado;
 } Perceptron;
 
-void prever(Perceptron *p, const double *entradas, void (*func)(void *z, double *resultado), double* out);
-void funcao_degrau(void* z, double* value);
+void funcao_degrau(void *z, double* value);
 void treinar(
         Perceptron *p,
         const double **entradas,
@@ -20,5 +20,6 @@ void treinar(
 Perceptron  criarNeuronio(int size);
 void mostrarPesos(Perceptron *p);
 void funcaSeguinoide(void *z, double* value);
+void prever(Perceptron *p, const double *entradas,  void (*func)(void *z, double *resultado), double *out);
 
 #endif
