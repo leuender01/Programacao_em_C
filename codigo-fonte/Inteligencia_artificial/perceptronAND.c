@@ -14,6 +14,7 @@ int main(void){
     }else {
         puts("arquivo encontrado");
         fread(&p, sizeof(Perceptron), 1, fd);
+        fclose(fd);
     }
     
     const int alvos[4] = {0,0,0,1};
