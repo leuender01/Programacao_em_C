@@ -1,6 +1,7 @@
 #ifndef PERCEPTRON_H
 #define PERCEPTRON_H
 #define NUM_MAXIMO 2
+#define PERECEPTRON_NAME "perceptron.vd"
 typedef  struct{
     double pesos[NUM_MAXIMO];
     double bies;

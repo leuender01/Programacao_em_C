@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include "perceptron.h"
 
-const char perceptron[] = "perptron.vd";
 const double entradasPortasAND[][NUM_MAXIMO] ={
 {0.0, 0.0},
 {0.0, 1.0},
@@ -11,7 +10,7 @@ const double entradasPortasAND[][NUM_MAXIMO] ={
 
 void save(Perceptron *p, int size)
 {
-    FILE *fd = fopen(perceptron, "w");
+    FILE *fd = fopen(PERECEPTRON_NAME, "w");
     fwrite(p, size, 1, fd);
     fclose(fd);
 }
@@ -22,7 +21,7 @@ Perceptron readP(int size)
         .pesos = {0.0, 0.0},
         .taxa_aprendizado = 0.01
     };
-    FILE *fd = fopen(perceptron, "r");
+    FILE *fd = fopen(PERECEPTRON_NAME, "r");
     fread(&p, size, 1, fd);
     fclose(fd);
     return  p;
@@ -30,7 +29,7 @@ Perceptron readP(int size)
 
 int main()
 {
-    FILE *fd = fopen(perceptron, "r");
+    FILE *fd = fopen(PERECEPTRON_NAME, "r");
     Perceptron p = {
         .bies = 0.0,
         .pesos = {0.0, 0.0},
