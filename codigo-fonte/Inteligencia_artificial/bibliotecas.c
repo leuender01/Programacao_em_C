@@ -7,10 +7,14 @@ Perceptron  criarNeuronio(int size)
 {
     Perceptron p = {
         .size = size,
-        .pesos = (double *)calloc(size, sizeof(double)),
+        .pesos = (double *)malloc(sizeof(double) * size),
         .bies = 0.0,
         .taxa_aprendizado = 0.1
     };
+    for(int i = 0; i < size; i++)
+    {
+        p.pesos[i] = ((double)rand() / RAND_MAX) * 2.0 - 1.0;
+    }
     return p;
 
 
