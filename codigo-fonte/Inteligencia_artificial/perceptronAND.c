@@ -1,38 +1,48 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "perceptron.h"
 
 int main(void){
-    FILE * fd = fopen(PERECEPTRON_NAME, "r");
-    Perceptron p;
-    if(fd == NULL){
-        puts("Arquivo não encontrado");
-        p = (Perceptron){
-            .bies = 0.0,
-            .pesos = {0.0, 0.0},
-            .taxa_aprendizado = 0.01
-        };
-    }else {
-        puts("arquivo encontrado");
-        fread(&p, sizeof(Perceptron), 1, fd);
-        fclose(fd);
+    Perceptron neuronioAnd = criarNeuronio(2);
+    Perceptron neuronioOR = criarNeuronio(2);
+    printf("bies: %f, taxa_aprendizado: %f, tamanho entradas: %ld, tamanho_de_entradas: %d\n", neuronioOR.bies, neuronioOR.taxa_aprendizado, sizeof(*(neuronioOR.pesos)), neuronioOR.size);
+    mostrarPesos(&neuronioAnd);
+    mostrarPesos(&neuronioOR);
+    for(int i = 0; i < neuronioAnd.size; i++)
+    {
+        printf("NeuronioAND peso[%d]: %f\n", i, neuronioAnd.pesos[i]);
     }
-    
-    const int alvos[4] = {0,0,0,1};
-    printf("Parametos antes treinar bies = %f, peso1 = %f, peso2 = %f, taxa_aprendizado = %f\n", p.bies, p.pesos[0], p.pesos[1], p.taxa_aprendizado);
-    const double entradaTeste[][NUM_MAXIMO] = {
-        {1.0, 0.0},
-        {0.0, 0.0},
-        {0.0,1.0},
-        {1.0,1.0},
-    };
-    for (int i = 0; i < 4; i++) {
-        printf("resultado %d entradas %d AND  %d\n", 
-                prever(&p, entradaTeste[i]),
-                (int)entradaTeste[i][0],
-                (int)entradaTeste[i][1]
-                );
+    for(int i = 0; i < neuronioAnd.size; i++)
+    {
+        printf("NeuronioOR peso[%d]: %f\n", i, neuronioOR.pesos[i]);
     }
+
+    int alvosOR[] = {0,1,1,1};
+    int alvosAND[] = {0,0,0,1};
+    const double **entradas = malloc(sizeof(double *) * 4);
+    entradas[0] = (double[]){0.0, 0.0};
+    entradas[1] = (double[]){0.0, 1.0};
+    entradas[2] = (double[]){1.0, 0.0};
+    entradas[3] = (double[]){1.0, 1.0};
     
+
+    treinar(&neuronioOR, entradas, alvosOR, 4, 100);
+    treinar(&neuronioAnd, entradas, alvosAND, 4, 100);
+    for (int i = 0; i < 4;  i++) {
+        double resultadoOR = 0;
+        double resultadoAND = 0;
+
+        prever(&neuronioOR, entradas[i], funcao_degrau, &resultadoOR);
+        prever(&neuronioAnd, entradas[i], funcao_degrau, &resultadoAND);
+
+        printf("%d OR %d = %d\n", (int)entradas[i][0], (int)entradas[i][1],  (int)resultadoOR);
+        printf("%d AND %d = %d\n", (int)entradas[i][0], (int)entradas[i][1],  (int)resultadoAND);
+
+    }
+    mostrarPesos(&neuronioAnd);
+    mostrarPesos(&neuronioOR);
+    free(neuronioAnd.pesos);
+    free(neuronioOR.pesos);
     return 0;
 }
 
