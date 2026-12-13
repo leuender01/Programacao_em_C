@@ -1,11 +1,11 @@
 start: perceptronXOR.c
 
 perceptronXOR.c: biblioteca.o perceptronMUlticamda.o
-	 gcc -o bin/perceptronXOR perceptronXOR.c ../bibliotecas.o perceptronMUlticamda.o -lm
+	 gcc  -g perceptronXOR.c ../bibliotecas.o perceptronMUlticamda.o -o  bin/perceptronXOR -lm
 	 ./bin/perceptronXOR
 
 perceptronMUlticamda.o: perceptronMUlticamda.c
-	gcc -c perceptronMUlticamda.c -o perceptronMUlticamda.o
+	gcc -c -g perceptronMUlticamda.c -o perceptronMUlticamda.o
 
 biblioteca.o: 
-	gcc -c ../bibliotecas.c -o ../bibliotecas.o
+	gcc -c -g ../bibliotecas.c -o ../bibliotecas.o

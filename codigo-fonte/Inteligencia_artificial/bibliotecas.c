@@ -29,7 +29,7 @@ void funcaSeguinoide(void *z, double* value)
 {
     double valor = *(double *)z;
     *value =  1.0 / (1.0 + exp(-valor));
-    printf("1.0 / (1.0 + e^- (%lf))\n", valor);
+//    printf("1.0 / (1.0 + e^- (%lf))\n", valor);
 }
 
 void prever(Perceptron *p, const double *entradas,  void (*func)(void *z, double *resultado), double *out)
