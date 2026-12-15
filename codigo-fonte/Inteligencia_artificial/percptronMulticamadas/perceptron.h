@@ -1,0 +1,13 @@
+#ifndef PERCEPTRON_H
+#define PERCEPTRON_H
+
+typedef  struct {
+    double *pesos;
+    double bies;
+    int size;
+}
+Perceptron ;
+Perceptron newPerceptron(int size, double bies);
+void mostrarPerceptron(Perceptron *perceptron);
+
+#endif

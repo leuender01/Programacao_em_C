@@ -1,11 +1,9 @@
-start: perceptronXOR.c
+bin/perceptronXOR: perceptron.c camada.o perceptron.o
+	gcc -g camada.o perceptron.o perceptron_XOR.c -o bin/perceptronXOR -lm
+	rm *.o
+	./bin/perceptronXOR
 
-perceptronXOR.c: biblioteca.o perceptronMUlticamda.o
-	 gcc  -g perceptronXOR.c ../bibliotecas.o perceptronMUlticamda.o -o  bin/perceptronXOR -lm
-	 ./bin/perceptronXOR
-
-perceptronMUlticamda.o: perceptronMUlticamda.c
-	gcc -c -g perceptronMUlticamda.c -o perceptronMUlticamda.o
-
-biblioteca.o: 
-	gcc -c -g ../bibliotecas.c -o ../bibliotecas.o
+camada.o: camada.c
+	gcc -g -c camada.c
+perceptron.o: perceptron.c
+	gcc -g -c perceptron.c
