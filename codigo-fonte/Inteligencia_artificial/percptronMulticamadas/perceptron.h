@@ -9,5 +9,6 @@ typedef  struct {
 Perceptron ;
 Perceptron newPerceptron(int size, double bies);
 void mostrarPerceptron(Perceptron *perceptron);
+void freePerceptron(Perceptron *perceptron);
 
 #endif

@@ -18,3 +18,7 @@ void mostrarPerceptron(Perceptron *perceptron)
     }
     printf("tamanho perceptron %d, bies %.4lf\n",perceptron->size, perceptron->bies);
 }
+void freePerceptron(Perceptron *perceptron)
+{
+    free(perceptron->pesos);
+}
