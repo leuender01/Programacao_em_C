@@ -1,13 +1,22 @@
+#include "RedeNeural.h"
 #include "camada.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 int main(void)
 {
-    Perceptron perceptron = newPerceptron(2, 0);
-    printf("%ld\n", sizeof(perceptron));
-    mostrarPerceptron(&perceptron);
-    free(perceptron.pesos);
+    int Array[3]  = {2, 3, 1};
+    double *entradas = malloc(sizeof(double) * 2);
+    entradas[0] = 1.0;
+    entradas[1] = 0.0;
+    struct Array entrada = {
+        .size = 2,
+        .data = entradas
+    };
+    RedeNeural p = newRedeNeural(0.0, 0.0, 0,3,  Array);
+    mostrarRede(&p);
+    struct Array resultado = feedforward(&p, &entrada);
+    mostrarArray(&resultado);
+    free(resultado.data);
+    freeRede(&p);
     return 0;
 }
-

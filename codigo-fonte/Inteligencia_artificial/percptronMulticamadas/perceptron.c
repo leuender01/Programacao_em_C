@@ -2,8 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-Perceptron newPerceptron(int size, double bies){
-
+Perceptron newPerceptron(int size, double bies)
+{
     Perceptron p =  (Perceptron){ .bies = bies, .pesos = malloc( sizeof(double) * size), .size = size };
     for (int i = 0; i < size; i++) {
         p.pesos[i] = ((double)rand() / RAND_MAX) * 2.0 - 1.0;
@@ -18,7 +18,4 @@ void mostrarPerceptron(Perceptron *perceptron)
     }
     printf("tamanho perceptron %d, bies %.4lf\n",perceptron->size, perceptron->bies);
 }
-void freePerceptron(Perceptron *perceptron)
-{
-    free(perceptron->pesos);
-}
+void freePerceptron(Perceptron *perceptron){ free(perceptron->pesos); }
