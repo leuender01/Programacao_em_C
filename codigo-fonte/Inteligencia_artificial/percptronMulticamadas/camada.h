@@ -5,7 +5,6 @@
 typedef struct camada{
     int size;
     Perceptron *perceptrons;
-    struct camada *prox;
 } Camada;
 
 struct Array
@@ -20,5 +19,6 @@ double  funcaoSeguinoide(double entrada);
 void mostrarArray(struct Array *entrada);
 void freeCamada(Camada *camada);
 Camada  newCamada(int size, int numPerceptron, double bias);
+void mostrarCamada(Camada *camada);
 
 #endif

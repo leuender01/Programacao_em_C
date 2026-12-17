@@ -4,25 +4,21 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-RedeNeural newRedeNeural(double taxaAprendizado, double amostra,double bias, int size, ...)
+RedeNeural newRedeNeural(double taxaAprendizado, double amostra,double bias, int size, int *Array)
 {
-    RedeNeural redaNeural = {.taxaAprendizado = taxaAprendizado,.amostra = amostra, .size = size, .camadas= malloc(sizeof(Camada)), .deltaFinal = 0.0 };
-    va_list args;
-    va_start(args, size); 
-    int atual, prox;
-    for(int i = 0 ; i < size - 1; i++)
+    RedeNeural redaNeural = {.taxaAprendizado = taxaAprendizado,.amostra = amostra, .size = size, .camadas= malloc(sizeof(Camada) * size), .deltaFinal = 0.0 };
+    for (int i = 0 ; i < size - 1 ; i++)
     {
-        atual = va_arg(args, int);
-        prox = va_arg(args, int);
-        redaNeural.camadas = newCamada(atual, prox, bias);
+        redaNeural.camadas[i] = newCamada(Array[i + 1], Array[i],  bias);
     }
-    
-    va_end(args);
     return redaNeural;
 }
-
-void freeRedeNEural(RedeNeural *redeNeural)
+ 
+void mostrarRede(RedeNeural *redaNeural)
 {
+    printf("Taxa aprendizado %lf, amostra %lf, tamanho %d, Delta final %lf\n", redaNeural->taxaAprendizado, redaNeural->amostra, redaNeural->size, redaNeural->deltaFinal);
+    for (int i = 0; i < redaNeural->size; i++) {
+        mostrarCamada(&redaNeural->camadas[i]);
+    }
 
 }
-

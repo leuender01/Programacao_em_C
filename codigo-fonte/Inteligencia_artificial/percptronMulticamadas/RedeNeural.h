@@ -10,6 +10,7 @@ typedef struct
     Camada *camadas;
 } RedeNeural;
 
-RedeNeural newRedeNeural(double taxaAprendizado, double amostra,double bias, int size, ...);
+RedeNeural newRedeNeural(double taxaAprendizado, double amostra,double bias,int size, int *Array);
+void mostrarRede(RedeNeural *redaNeural);
 
 #endif
