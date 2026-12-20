@@ -16,3 +16,4 @@ objects/
 *.log
 imagemLive/
 vgcore.*
+*.vd
