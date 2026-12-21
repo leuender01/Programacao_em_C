@@ -4,7 +4,7 @@
 
 int main(void)
 {
-    int Array[3]  = {2,3, 1};
+    int Array[4]  = {2,3, 3, 2 };
     double *entradas = malloc(sizeof(double) * 2);
     entradas[0] = 1.0;
     entradas[1] = 0.0;
@@ -12,7 +12,7 @@ int main(void)
         .size = 2,
         .data = entradas
     };
-    RedeNeural p = newRedeNeural(0.0, 0.0, 0,3,  Array);
+    RedeNeural p = newRedeNeural(0.0, 0.0, 0,4,  Array);
     mostrarRede(&p);
     struct Array resultado = feedforward(&p, &entrada);
     mostrarArray(&resultado);

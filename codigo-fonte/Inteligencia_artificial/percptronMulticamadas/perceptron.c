@@ -13,6 +13,7 @@ Perceptron newPerceptron(int size, double bies)
      size = quantidade de pesos
      bies = numero de bias
     */
+    if(size == 0) return (Perceptron){.bies = bies, .pesos = NULL, .size = size};
     Perceptron p =  (Perceptron){ .bies = bies, .pesos = malloc( sizeof(double) * size), .size = size };
     for (int i = 0; i < size; i++) {
         p.pesos[i] = ((double)rand() / RAND_MAX) * 2.0 - 1.0;
