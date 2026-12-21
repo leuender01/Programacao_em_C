@@ -2,11 +2,22 @@
 #define CAMADA_H
 #include "perceptron.h"
 
+/*
+    struct para lidar com Perceptron 
+    .size = quantidade de perceptrons
+    .perceptrons = a onde sera armazena de maneira continua um Array
+*/
 typedef struct camada{
     int size;
     Perceptron *perceptrons;
 } Camada;
 
+
+/*
+    struct para lidar com a saida das funçẽos de maneira dinamica 
+    .size = quantidade de elementos
+    .data = a onde esta armazenado os dados 
+*/
 struct Array
 {
     int size;

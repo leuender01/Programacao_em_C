@@ -6,6 +6,23 @@
 
 RedeNeural newRedeNeural(double taxaAprendizado, double amostra,double bias, int size, int *Array)
 {
+    /*
+     Cria uma rede neural que em sua base e um amontoado de Camadas,
+     com parametros,
+     taxaAprendizado = um valor de ponot flutuante para acelerar o treinamento
+     amostra = um valor de ponot flutuante para acelerar o treinamento
+     size = tamanho array do parametro "Array"
+     Array = um array de int que vai dizer como a rede sera oganizada.
+        Ex:
+        [1,2,3]
+        O index 0 : uma camada com apenas um perceptron e a quantidade de pesos,
+            sera levada em conta o index 1
+        O index 1 : uma camada com dois perceptrons e a quantidade de pesos,
+            sera levada em conta o index 2
+        ...
+        
+        E assim sucessivamente
+    */
     RedeNeural redaNeural = {.taxaAprendizado = taxaAprendizado,.amostra = amostra, .size = size, .camadas= malloc(sizeof(Camada) * size), .deltaFinal = 0.0 };
     for (int i = 0 ; i < size ; i++)
     {
@@ -36,7 +53,7 @@ struct Array feedforward(RedeNeural *redeNeural, struct Array *entrada)
     struct Array resultado;
     for (int i = 0; i < size; i++)
     {
-        int proxSize = (i  < size - 1) ? redeNeural->camadas[i + 1].size : 1;
+        int proxSize = (i  < size - 1) ? redeNeural->camadas[i + 1].size : redeNeural->camadas[i].size;
         Camada camadaAtual = redeNeural->camadas[i];
         struct Array entradaAtual = (i  == 0) ? *entrada : entradaAtual;
         double *freeProx = entradaAtual.data;
