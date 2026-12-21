@@ -4,7 +4,7 @@
 
 int main(void)
 {
-    int Array[3]  = {2, 3, 1};
+    int Array[3]  = {2,3, 1};
     double *entradas = malloc(sizeof(double) * 2);
     entradas[0] = 1.0;
     entradas[1] = 0.0;
