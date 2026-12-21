@@ -14,5 +14,6 @@ RedeNeural newRedeNeural(double taxaAprendizado, double amostra,double bias,int 
 void mostrarRede(RedeNeural *redaNeural);
 void freeRede(RedeNeural *rede);
 struct Array feedforward(RedeNeural *redeNeural, struct Array *entrada);
+struct Array backpropagation(RedeNeural *redeNeural, struct Array *entrada, struct Array *alvo);
 
 #endif

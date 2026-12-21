@@ -27,7 +27,7 @@ RedeNeural newRedeNeural(double taxaAprendizado, double amostra,double bias, int
     for (int i = 0 ; i < size ; i++)
     {
         int numPerceptron = Array[i];
-        int tamanhoEntrada = (i + 1 < size) ? Array[i + 1] : Array[i];
+        int tamanhoEntrada = (i + 1 < size) ? Array[i + 1] : 0;
         redaNeural.camadas[i] = newCamada(tamanhoEntrada, numPerceptron,  bias);
     }
     return redaNeural;
@@ -62,4 +62,9 @@ struct Array feedforward(RedeNeural *redeNeural, struct Array *entrada)
         free(freeProx);
     }
     return  resultado;
+}
+struct Array backpropagation(RedeNeural *redeNeural, struct Array *entrada, struct Array *alvo)
+{
+    if(redeNeural == NULL) return (struct Array){0};
+    return (struct Array){0};
 }
