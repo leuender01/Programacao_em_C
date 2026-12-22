@@ -36,7 +36,7 @@ RedeNeural newRedeNeural(double taxaAprendizado, double amostra,double bias, int
 void mostrarRede(RedeNeural *redaNeural)
 {
     printf("Taxa aprendizado %.4lf, amostra %.4lf, tamanho %d, Delta final %.4lf\n", redaNeural->taxaAprendizado, redaNeural->amostra, redaNeural->size, redaNeural->deltaFinal);
-    for (int i = 0; i < redaNeural->size; i++) { mostrarCamada(&redaNeural->camadas[i]); }
+    for (int i = 0; i < redaNeural->size; i++) { printf("%d ",i + 1);mostrarCamada(&redaNeural->camadas[i]); }
 }
 
 void freeRede(RedeNeural *rede)
@@ -63,8 +63,31 @@ struct Array feedforward(RedeNeural *redeNeural, struct Array *entrada)
     }
     return  resultado;
 }
-struct Array backpropagation(RedeNeural *redeNeural, struct Array *entrada, struct Array *alvo)
+double derivadaSeguinoide(double entrada){ return entrada * (1 - entrada);}
+
+
+double diferenca(double entrada, double alvo)
+{ return entrada - alvo; }
+
+struct Array backpropagation(RedeNeural *redeNeural, struct Array *entrada, struct Array *alvo, double (*calculoErro)(double entrada, double alvo))
 {
     if(redeNeural == NULL) return (struct Array){0};
-    return (struct Array){0};
+    struct Array operationArray = feedforward(redeNeural, entrada);
+    int sizeArray = operationArray.size;
+    struct Array saida = newArray(sizeArray);
+    for (int i = 0; i < sizeArray; i++)
+    {
+        double resultadoFeed = operationArray.data[i];
+        double alvoAtual = alvo->data[i];
+        saida.data[i] = calculoErro(resultadoFeed, alvoAtual);
+    }
+    redeNeural->deltaFinal = saida.data[0] *  derivadaSeguinoide(operationArray.data[0]);
+    printf("deltaFinal %lf \n" , redeNeural->deltaFinal);
+    for (int i = redeNeural->size - 1; i >= 0; i-- ) {
+        Camada camadaAtual = redeNeural->camadas[i];
+        mostrarCamada(&camadaAtual);
+    }
+    free(operationArray.data);
+    
+    return saida;
 }
