@@ -55,6 +55,11 @@ void mostrarArray(struct Array *entrada)
     for (int i = 0; i < entrada->size; i++) { printf("%lf\n", entrada->data[i]); }
 }
 
+struct Array newArray(int size)
+{
+    return  (struct Array){.size = size, .data = malloc(sizeof(double) * size)};
+}
+
 void freeCamada(Camada *camada)
 {
     /*

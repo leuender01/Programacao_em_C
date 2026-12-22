@@ -31,5 +31,6 @@ void mostrarArray(struct Array *entrada);
 void freeCamada(Camada *camada);
 Camada  newCamada(int size, int numPerceptron, double bias);
 void mostrarCamada(Camada *camada);
+struct Array newArray(int size);
 
 #endif
