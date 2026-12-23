@@ -2,6 +2,7 @@
 #define PERCEPTRON_H
 
 typedef  struct {
+    double entrada;
     double *pesos;
     double bies;
     int size;

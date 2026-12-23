@@ -41,8 +41,9 @@ double calculoPerceptron(Camada *atual, double *entrada, int position, double fu
     int size = atual->size;
     for(int i = 0; i < size; i++)
     {
-        Perceptron perceptronAtual = atual->perceptrons[i];
-        soma += (perceptronAtual.size == 0)? entrada[i] : (entrada[i] * perceptronAtual.pesos[position]);
+        Perceptron *perceptronAtual = &atual->perceptrons[i];
+        soma += (perceptronAtual->size == 0)? entrada[i] : (entrada[i] * perceptronAtual->pesos[position]);
+        perceptronAtual->entrada = entrada[i];
     }
     return funcAticacao(soma);
 }
