@@ -7,44 +7,42 @@
 
 double  funcaoSeguinoide(double entrada){ return  1.0 / (1.0 + exp(-entrada)); }
 
-struct Array calculoCamada(Camada *atual, int proxSize, double *entrada, double funcAticacao(double entrada))
+struct Array calculoCamada(Camada *atual, int numEntradas, double *entrada, double funcAticacao(double entrada))
 {
     /*
         realiza o calculo com base em um **Array** de tamanho variavel, recebe uma entrada,
-        com o tamanho igual a quantidade de perceptrons na camada, e devolve um array
-        com o mesmo tamanho da camada. 
-        
-         struct Array entrada[n] -> calculoCamada() -> struct Array saida[n]
+        com o tamanho igual a quantidade de entradas de cada perceptron, e devolve um array
+        com o mesmo tamanho da camada (um resultado por perceptron).
+
+        struct Array entrada[numEntradas] -> calculoCamada() -> struct Array saida[atual->size]
      */
     struct Array resultadoA;
-    int size = (proxSize > 0 ) ? proxSize : 1;
+    int size = atual->size;
     resultadoA = (struct Array){.size = size, .data = malloc(sizeof(double) * size)};
     for(int i = 0; i < size; i++)
     {
-        double resultado = calculoPerceptron(atual, entrada, i, funcAticacao);
+        double resultado = calculoPerceptron(&atual->perceptrons[i], entrada, numEntradas, funcAticacao);
         resultadoA.data[i] = resultado;
     }
     return resultadoA;
 }
 
-double calculoPerceptron(Camada *atual, double *entrada, int position, double funcAticacao(double entrada))
+double calculoPerceptron(Perceptron *perceptron, double *entrada, int numEntradas, double funcAticacao(double entrada))
 {
     /*
-     Calcula os os perceptron, com base na entrada,
-     e aplica a funcao de ativação que e no momento e tratada como parametro.
-     
-     resultado = funcAticacao(entrada[n] * pesos[position] + entrada[n] * pesos[position] +  ... ).
+     Calcula a saida de um unico perceptron com base na entrada,
+     aplicando a funcao de ativacao como parametro.
 
-     retorna apenas o resultado de uma entrada.
-     */ 
+     resultado = funcAticacao(entrada[0] * pesos[0] + entrada[1] * pesos[1] + ... + entrada[n-1] * pesos[n-1]).
+
+     retorna apenas o resultado de um perceptron.
+     */
     double soma = 0.0;
-    int size = atual->size;
-    for(int i = 0; i < size; i++)
+    for(int i = 0; i < numEntradas; i++)
     {
-        Perceptron *perceptronAtual = &atual->perceptrons[i];
-        soma += (perceptronAtual->size == 0)? entrada[i] : (entrada[i] * perceptronAtual->pesos[position]);
-        perceptronAtual->entrada = entrada[i];
+        soma += (perceptron->size == 0) ? entrada[i] : (entrada[i] * perceptron->pesos[i]);
     }
+    perceptron->entrada = (numEntradas > 0) ? entrada[numEntradas - 1] : 0.0;
     return funcAticacao(soma);
 }
 

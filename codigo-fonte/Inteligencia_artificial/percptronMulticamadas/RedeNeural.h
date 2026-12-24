@@ -6,7 +6,7 @@
 typedef struct 
 {
     int size;
-    double amostra, taxaAprendizado, deltaFinal;
+    double amostra, taxaAprendizado;
     Camada *camadas;
 } RedeNeural;
 
