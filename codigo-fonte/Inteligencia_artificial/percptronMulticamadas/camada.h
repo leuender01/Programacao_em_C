@@ -24,8 +24,8 @@ struct Array
     double *data;
 };
 
-struct Array calculoCamada(Camada *atual, int proxSize, double *entrada, double funcAticacao(double entrada));
-double calculoPerceptron(Camada *atual,double *entrada, int position,  double funcAticacao(double entrada));
+struct Array calculoCamada(Camada *atual, int numEntradas, double *entrada, double funcAticacao(double entrada));
+double calculoPerceptron(Perceptron *perceptron, double *entrada, int numEntradas, double funcAticacao(double entrada));
 double  funcaoSeguinoide(double entrada);
 void mostrarArray(struct Array *entrada);
 void freeCamada(Camada *camada);

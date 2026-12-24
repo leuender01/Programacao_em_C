@@ -3,6 +3,7 @@
 
 typedef  struct {
     double entrada;
+    double delta;
     double *pesos;
     double bies;
     int size;
