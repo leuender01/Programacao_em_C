@@ -6,7 +6,7 @@
 
 double  funcaoSeguinoide(double entrada){ return  1.0 / (1.0 + exp(-entrada)); }
 
-struct Array calculoCamada(Camada *atual, Camada *prox, double *entrada, double funcAticacao(double entrada))
+struct Array calculoCamada(Camada *atual, Camada *prox, double *entrada, double funcAticacao(double entrada), int final)
 {
     /*
         realiza o calculo com base em um **Array** de tamanho variavel, recebe uma entrada,
@@ -26,8 +26,13 @@ struct Array calculoCamada(Camada *atual, Camada *prox, double *entrada, double 
             resultadoA.data[j] += entrada[i] * perceptronAtual->pesos[j];
         }
     }
-    puts("Resultado");
-    mostrarArray(&resultadoA);
+    if(final == 1) {
+        for (int i = 0; i < resultadoA.size; i++)
+        {
+            Perceptron *perceptronProx = &prox->perceptrons[i];
+            perceptronProx->entrada = resultadoA.data[i];
+        }
+    }
     return calculoFuncaoAtivacao(resultadoA, funcAticacao);
 }
 
@@ -35,15 +40,11 @@ struct Array calculoFuncaoAtivacao(struct Array array, double funcAticacao(doubl
 {
     /*
      aplicando a funcao de ativacao como parametro.
-
-     resultado = funcAticacao(entrada[0] * pesos[0] + entrada[1] * pesos[1] + ... + entrada[n-1] * pesos[n-1]).
-
+     resultado = funcAticacao(entrada[0] * pesos[0] + entrada[1] * pesos[1]
+     + ... + entrada[n-1] * pesos[n-1]).
      retorna apenas o resultado de um perceptron.
      */
-    for(int i = 0; i < array.size; i++)
-    {
-        array.data[i] = funcAticacao(array.data[i]);
-    }
+    for(int i = 0; i < array.size; i++) { array.data[i] = funcAticacao(array.data[i]); }
     return array;
 }
 

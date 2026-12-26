@@ -1,7 +1,6 @@
 #include "RedeNeural.h"
 #include "camada.h"
 #include "perceptron.h"
-#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -36,7 +35,7 @@ RedeNeural newRedeNeural(double taxaAprendizado, double amostra,double bias, int
  
 void mostrarRede(RedeNeural *redaNeural)
 {
-    printf("Taxa aprendizado %.4lf, amostra %.4lf, tamanho %d", redaNeural->taxaAprendizado, redaNeural->amostra, redaNeural->size);
+    printf("Taxa aprendizado %.4lf, amostra %.4lf, tamanho %d\n", redaNeural->taxaAprendizado, redaNeural->amostra, redaNeural->size);
     for (int i = 0; i < redaNeural->size; i++) { printf("%d ",i + 1);mostrarCamada(&redaNeural->camadas[i]); }
 }
 
@@ -55,11 +54,9 @@ struct Array feedforward(RedeNeural *redeNeural, struct Array *entrada)
     struct Array resultado = {0};
     for (int i = 0; i < size - 1  ; i++)
     {
-        Camada *prox = (i + 1 == size) ? NULL : &redeNeural->camadas[i + 1];
-        Camada camadaAtual = redeNeural->camadas[i];
-        struct Array saida = calculoCamada(&camadaAtual, prox, entradaAtual.data, funcaoSeguinoide);
-        puts("Depois da seguinoide");
-        mostrarArray(&saida);
+        Camada *prox =  &redeNeural->camadas[i + 1];
+        Camada *camadaAtual = &redeNeural->camadas[i];
+        struct Array saida = calculoCamada(camadaAtual, prox, entradaAtual.data, funcaoSeguinoide, ( i + 1 == size )? 0 : 1);
         if (i > 0) { free(entradaAtual.data); }
         if (i == size - 2) resultado = saida;
         else entradaAtual = saida; 
@@ -70,15 +67,38 @@ double derivadaSeguinoide(double entrada){ return entrada * (1 - entrada);}
 
 double diferenca(double entrada, double alvo) { return entrada - alvo; }
 inline double deltaCamadaS(double peso, double deltaFinal, double deivadaS) { return deivadaS * peso * deltaFinal; }
-void atualizarPerceptron(Perceptron *perceptron, Camada  *prox)
+void atualizarPerceptron(Camada *atual, Camada  *prox)
 {
-
+    const int sizeProx = prox->size;
+    const int sizeAtual = atual->size;
+    for (int i = 0; i < sizeAtual; i++) {
+        Perceptron *perceptronAtual = &atual->perceptrons[i];
+        double soma = 0.0;
+        for (int j = 0; j < sizeProx; j++) {
+            Perceptron *perceptronProx = &prox->perceptrons[j];
+            soma +=  perceptronAtual->pesos[j] * perceptronProx->delta ;
+        }
+        perceptronAtual->delta = derivadaSeguinoide(perceptronAtual->entrada) * soma;
+    }
 }
 
 void backpropagation(RedeNeural *redeNeural, struct Array *entrada, struct Array *alvo, double (*calculoErro)(double entrada, double alvo))
 {
     if(redeNeural == NULL) return;
-    struct Array operationArray = feedforward(redeNeural, entrada);
-    const int sizeArray = operationArray.size;
-
+    const int sizeRede =  redeNeural->size;
+    for (int i = sizeRede - 1; i >= 1 ; i--)
+    {
+        Camada *camadaAtual = &redeNeural->camadas[i];
+        Camada *camadaAnterior =  &redeNeural->camadas[i - 1];
+        if(i == sizeRede - 1)
+        {
+            for (int j = 0; j < alvo->size; j++)
+            {
+                Perceptron *perceptronAtual = &camadaAtual->perceptrons[j];
+                double posSeguinoide = funcaoSeguinoide(perceptronAtual->entrada);
+                perceptronAtual->delta = calculoErro(posSeguinoide, alvo->data[j]) * derivadaSeguinoide(posSeguinoide);
+            }
+        }
+        atualizarPerceptron(camadaAnterior, camadaAtual);
+    }
 }
