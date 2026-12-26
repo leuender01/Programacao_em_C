@@ -1,6 +1,4 @@
 #include "RedeNeural.h"
-#include "camada.h"
-#include "perceptron.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -66,7 +64,6 @@ struct Array feedforward(RedeNeural *redeNeural, struct Array *entrada)
 double derivadaSeguinoide(double entrada){ return entrada * (1 - entrada);}
 
 double diferenca(double entrada, double alvo) { return entrada - alvo; }
-inline double deltaCamadaS(double peso, double deltaFinal, double deivadaS) { return deivadaS * peso * deltaFinal; }
 void atualizarDelta(Camada *atual, Camada  *prox)
 {
     const int sizeProx = prox->size;
@@ -82,17 +79,25 @@ void atualizarDelta(Camada *atual, Camada  *prox)
     }
 }
 
-void atualizarRede(Camada *atual, Camada *prox, double taxa, double amostra)
+void atualizarRede(Camada *atual, Camada *prox, double taxa)
 {
     const int atualSize = atual->size;
+    const int proxSize = prox->size;
     for (int i = 0; i < atualSize; i++)
     {
         Perceptron *perceptronAtual = &atual->perceptrons[i];
         int sizePesos = perceptronAtual->size;
         for (int j = 0; j < sizePesos; j++)
         {
-        
+            Perceptron *perceptronProx = &prox->perceptrons[j];
+            perceptronAtual->pesos[j] += taxa * perceptronProx->delta * perceptronAtual->entrada; 
         }
+    }
+
+    for (int i = 0; i < proxSize; i++)
+    {
+        Perceptron *perceptronProx = &prox->perceptrons[i];
+        perceptronProx->bies += taxa * perceptronProx->delta;
     }
 }
 
@@ -114,6 +119,6 @@ void backpropagation(RedeNeural *redeNeural, struct Array *entrada, struct Array
             }
         }
         atualizarDelta(camadaAnterior, camadaAtual);
-        atualizarRede(camadaAnterior, camadaAtual, redeNeural->taxaAprendizado, redeNeural->amostra);
+        atualizarRede(camadaAnterior, camadaAtual, redeNeural->taxaAprendizado);
     }
 }

@@ -1,5 +1,6 @@
 #include "../RedeNeural.h"
 #include "testes/testes.h"
+#include <unistd.h>
 
 
 TEST_CASE(pass)
@@ -42,13 +43,19 @@ TEST_CASE(back)
         .size = 2,
         .data = entradas
     };
-    RedeNeural p = newRedeNeural(0.5, 0.1, 0.5,3,  Array);
-    struct Array saida = feedforward(&p, &entrada);
-    backpropagation(&p, &entrada, (struct Array *)&alvos, diferenca);
-    mostrarRede(&p);
-    mostrarArray(&saida);
+    RedeNeural p = newRedeNeural(0.96, 0.1, 0.5,3,  Array);
+    struct Array saida = (struct Array){.size = 0, .data = NULL};
+    for (int i = 0; i < 50; i++) {
+        double ultima = (saida.data != NULL) ? *saida.data : 0;
+        saida = feedforward(&p, &entrada);
+        double atual = (saida.data != NULL) ? *saida.data : 0;
+        EXPECT_COND(atual > ultima);
+        backpropagation(&p, &entrada, (struct Array *)&alvos, diferenca);
+        MESSAGE("RESULTADO ARRAY SAIDA")
+        mostrarArray(&saida);
+        free(saida.data);
+    }
     freeRede(&p);
-    free(saida.data);
     free(entradas);
     TESTE_PASS()
 }
