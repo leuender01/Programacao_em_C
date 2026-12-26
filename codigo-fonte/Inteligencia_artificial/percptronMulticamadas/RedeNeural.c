@@ -28,7 +28,7 @@ RedeNeural newRedeNeural(double taxaAprendizado, double amostra,double bias, int
     for (int i = 0 ; i < size ; i++)
     {
         int numPerceptron = Array[i];
-        int tamanhoEntrada = (i == 0) ? Array[0] : Array[i - 1];
+        int tamanhoEntrada = (i + 1 == size) ? 0 : Array[i + 1] ;
         redaNeural.camadas[i] = newCamada(tamanhoEntrada, numPerceptron,  bias);
     }
     return redaNeural;
