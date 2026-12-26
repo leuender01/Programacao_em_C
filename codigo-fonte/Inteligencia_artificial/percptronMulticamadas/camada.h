@@ -24,7 +24,7 @@ struct Array
     double *data;
 };
 
-struct Array calculoCamada(Camada *atual, Camada *prox, double *entrada, double funcAticacao(double entrada));
+struct Array calculoCamada(Camada *atual, Camada *prox, double *entrada, double funcAticacao(double entrada), int final);
 struct Array calculoFuncaoAtivacao(struct Array array, double funcAticacao(double entrada));
 double  funcaoSeguinoide(double entrada);
 void mostrarArray(struct Array *entrada);
