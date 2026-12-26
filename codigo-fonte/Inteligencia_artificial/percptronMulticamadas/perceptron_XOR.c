@@ -1,33 +1,22 @@
-#include "RedeNeural.h"
-#include "camada.h"
+#include "salvarDados.h"
+#include <stdio.h>
 #include <stdlib.h>
 
 int main(void)
 {
-    int Array[3]  = {2,3, 1};
-    double *entradas = malloc(sizeof(double) * 2);
-
-    entradas[0] = 1.0;
-    entradas[1] = 0.0;
-     struct Array entrada = {
+    RedeNeural portaXor = lerData();
+    mostrarRede(&portaXor);
+    double entradas[] = {0.0,1.0};
+    struct Array entrada = {
         .size = 2,
         .data = entradas
     };
-
-    double alvo[] = {1.0};
-    const struct Array alvos = {
-        .size = 1,
-        .data = alvo
-
-    };
-
-    RedeNeural p = newRedeNeural(0.1, 0.1, 0,3,  Array);
-    struct Array saida = feedforward(&p, &entrada);
-    mostrarRede(&p);
-    mostrarArray(&saida);
-
-
-
-    freeRede(&p);
+    struct Array saida = feedforward(&portaXor, &entrada );
+    int resultado = -1; 
+    if(saida.data[0] >= 0.9 ) resultado = 1;
+    else if(saida.data[0] <= 0.1 ) resultado = 0;
+    printf("RESULTADO : %d\n", resultado);
+    free(saida.data);
+    freeRede(&portaXor);
     return 0;
 }
