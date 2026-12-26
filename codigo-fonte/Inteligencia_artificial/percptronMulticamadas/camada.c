@@ -26,10 +26,10 @@ struct Array calculoCamada(Camada *atual, Camada *prox, double *entrada, double 
             resultadoA.data[j] += entrada[i] * perceptronAtual->pesos[j];
         }
     }
-    if(final == 1) {
-        for (int i = 0; i < resultadoA.size; i++)
-        {
-            Perceptron *perceptronProx = &prox->perceptrons[i];
+    for (int i = 0; i < sizeProx; i++) {
+        Perceptron *perceptronProx = &prox->perceptrons[i];
+        resultadoA.data[i] += perceptronProx->bies;
+        if(final == 1) {
             perceptronProx->entrada = resultadoA.data[i];
         }
     }

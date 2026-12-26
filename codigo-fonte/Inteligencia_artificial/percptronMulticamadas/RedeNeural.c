@@ -67,7 +67,7 @@ double derivadaSeguinoide(double entrada){ return entrada * (1 - entrada);}
 
 double diferenca(double entrada, double alvo) { return entrada - alvo; }
 inline double deltaCamadaS(double peso, double deltaFinal, double deivadaS) { return deivadaS * peso * deltaFinal; }
-void atualizarPerceptron(Camada *atual, Camada  *prox)
+void atualizarDelta(Camada *atual, Camada  *prox)
 {
     const int sizeProx = prox->size;
     const int sizeAtual = atual->size;
@@ -79,6 +79,20 @@ void atualizarPerceptron(Camada *atual, Camada  *prox)
             soma +=  perceptronAtual->pesos[j] * perceptronProx->delta ;
         }
         perceptronAtual->delta = derivadaSeguinoide(perceptronAtual->entrada) * soma;
+    }
+}
+
+void atualizarRede(Camada *atual, Camada *prox, double taxa, double amostra)
+{
+    const int atualSize = atual->size;
+    for (int i = 0; i < atualSize; i++)
+    {
+        Perceptron *perceptronAtual = &atual->perceptrons[i];
+        int sizePesos = perceptronAtual->size;
+        for (int j = 0; j < sizePesos; j++)
+        {
+        
+        }
     }
 }
 
@@ -96,9 +110,10 @@ void backpropagation(RedeNeural *redeNeural, struct Array *entrada, struct Array
             {
                 Perceptron *perceptronAtual = &camadaAtual->perceptrons[j];
                 double posSeguinoide = funcaoSeguinoide(perceptronAtual->entrada);
-                perceptronAtual->delta = calculoErro(posSeguinoide, alvo->data[j]) * derivadaSeguinoide(posSeguinoide);
+                perceptronAtual->delta = calculoErro( alvo->data[j], posSeguinoide) * derivadaSeguinoide(posSeguinoide);
             }
         }
-        atualizarPerceptron(camadaAnterior, camadaAtual);
+        atualizarDelta(camadaAnterior, camadaAtual);
+        atualizarRede(camadaAnterior, camadaAtual, redeNeural->taxaAprendizado, redeNeural->amostra);
     }
 }
