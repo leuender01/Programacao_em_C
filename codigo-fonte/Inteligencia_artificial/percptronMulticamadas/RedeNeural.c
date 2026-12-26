@@ -1,5 +1,4 @@
 #include "RedeNeural.h"
-#include "camada.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -126,17 +125,21 @@ void backpropagation(RedeNeural *redeNeural, struct Array *entrada, struct Array
 
 void treinar(RedeNeural *rede, const struct Array entradas[], const struct Array *alvo, const int size, const int epoca) {
     for (int i = 0; i < epoca; i++) {
-        printf("--------Epoca[%d]------\n", i);
+//        printf("--------Epoca[%d]------\n", i);
+        int acertos = 0;
         for (int j = 0; j < size; j++) {
             struct Array entrada = entradas[j];
             struct Array alvoAtual = alvo[j];
             struct Array saida = feedforward(rede, &entrada);
             backpropagation(rede, &entrada, &alvoAtual, diferenca);
-            printf("RESULTADO [%d] EXPECT { %lf } : ", j, alvoAtual.data[0]);
-            mostrarArray(&saida);
+//            printf("RESULTADO [%d] EXPECT { %lf } : ", j, alvoAtual.data[0]);
+//            mostrarArray(&saida);
+            for (int h = 0; h < saida.size; h++)
+            {
+                acertos += (saida.data[h] > 0.9 || saida.data[h] < 0.1) ? 1 : -1;
+            }
             free(saida.data);
         }
-    
+        if(acertos == size) return;
     }
-
 }

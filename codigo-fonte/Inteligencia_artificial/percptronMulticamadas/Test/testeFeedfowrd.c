@@ -1,4 +1,4 @@
-#include "../RedeNeural.h"
+#include "../salvarDados.h"
 #include "testes/testes.h"
 
 
@@ -78,9 +78,49 @@ TEST_CASE(Treinar)
         (struct Array){.size = 1, .data = (double *)&alvo[0]},
         (struct Array){.size = 1, .data = (double *)&alvo[1]},
     };
-    treinar(&p, entradas, alvos, 4, 100);
+    treinar(&p, entradas, alvos, 4, 1000);
     freeRede(&p);
     TESTE_PASS()
 }
 
-TEST_SUITE(Treinar)
+
+TEST_CASE(save)
+{
+    const int Array[] = {2, 3,1};
+    RedeNeural p = newRedeNeural(0.96, 0.1, 0.6, 3, (int *)Array);
+    const double entrada[4][2] = {
+        {1.0,0.0},
+        {0.0,0.0},
+        {0.0,1.0},
+        {1.0,1.0},
+    };
+    const struct Array entradas[] = 
+    {
+        (struct Array){.size = 2, .data = (double *)entrada[0]},
+        (struct Array){.size = 2, .data = (double *)entrada[1]},
+        (struct Array){.size = 2, .data = (double *)entrada[2]},
+        (struct Array){.size = 2, .data = (double *)entrada[3]}
+    };
+    const double alvo[] = {1.0, 0.0};
+    const struct Array alvos[] = {
+        (struct Array){.size = 1, .data = (double *)&alvo[0]},
+        (struct Array){.size = 1, .data = (double *)&alvo[1]},
+        (struct Array){.size = 1, .data = (double *)&alvo[0]},
+        (struct Array){.size = 1, .data = (double *)&alvo[1]},
+    };
+    treinar(&p, entradas, alvos, 4, 1000);
+    mostrarRede(&p);
+    salvarData(&p);
+    freeRede(&p);
+    TESTE_PASS()
+}
+TEST_CASE(readR)
+{
+    RedeNeural p = lerData();
+    mostrarRede(&p);
+    freeRede(&p);
+    
+    TESTE_PASS()
+}
+
+TEST_SUITE(save)
