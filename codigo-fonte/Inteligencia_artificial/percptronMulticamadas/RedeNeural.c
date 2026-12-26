@@ -53,22 +53,16 @@ struct Array feedforward(RedeNeural *redeNeural, struct Array *entrada)
     const int size = redeNeural->size;
     struct Array entradaAtual = *entrada;
     struct Array resultado = {0};
-
-    for (int i = 0; i < size; i++)
+    for (int i = 0; i < size - 1  ; i++)
     {
-        int numEntradas = (i == 0) ? entrada->size : redeNeural->camadas[i - 1].size;
-            Camada camadaAtual = redeNeural->camadas[i];
-        struct Array saida = calculoCamada(&camadaAtual, numEntradas, entradaAtual.data, funcaoSeguinoide);
-
-        if (i > 0) {
-            free(entradaAtual.data);
-        }
-
-        if (i == size - 1) {
-            resultado = saida;
-        } else {
-            entradaAtual = saida;
-        }
+        Camada *prox = (i + 1 == size) ? NULL : &redeNeural->camadas[i + 1];
+        Camada camadaAtual = redeNeural->camadas[i];
+        struct Array saida = calculoCamada(&camadaAtual, prox, entradaAtual.data, funcaoSeguinoide);
+        puts("Depois da seguinoide");
+        mostrarArray(&saida);
+        if (i > 0) { free(entradaAtual.data); }
+        if (i == size - 2) resultado = saida;
+        else entradaAtual = saida; 
     }
     return  resultado;
 }

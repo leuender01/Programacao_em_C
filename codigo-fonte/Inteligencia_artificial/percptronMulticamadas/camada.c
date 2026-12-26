@@ -4,10 +4,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 double  funcaoSeguinoide(double entrada){ return  1.0 / (1.0 + exp(-entrada)); }
 
-struct Array calculoCamada(Camada *atual, int numEntradas, double *entrada, double funcAticacao(double entrada))
+struct Array calculoCamada(Camada *atual, Camada *prox, double *entrada, double funcAticacao(double entrada))
 {
     /*
         realiza o calculo com base em um **Array** de tamanho variavel, recebe uma entrada,
@@ -17,33 +16,35 @@ struct Array calculoCamada(Camada *atual, int numEntradas, double *entrada, doub
         struct Array entrada[numEntradas] -> calculoCamada() -> struct Array saida[atual->size]
      */
     struct Array resultadoA;
-    int size = atual->size;
-    resultadoA = (struct Array){.size = size, .data = malloc(sizeof(double) * size)};
-    for(int i = 0; i < size; i++)
-    {
-        double resultado = calculoPerceptron(&atual->perceptrons[i], entrada, numEntradas, funcAticacao);
-        resultadoA.data[i] = resultado;
+    const int sizeAtual = atual->size;
+    const int sizeProx =  prox->size;
+    resultadoA = newArray(sizeProx);
+    for (int i = 0; i < sizeAtual; i++) {
+        Perceptron *perceptronAtual = &atual->perceptrons[i];
+        perceptronAtual->entrada = entrada[i];
+        for (int j = 0; j < sizeProx; j++) {
+            resultadoA.data[j] += entrada[i] * perceptronAtual->pesos[j];
+        }
     }
-    return resultadoA;
+    puts("Resultado");
+    mostrarArray(&resultadoA);
+    return calculoFuncaoAtivacao(resultadoA, funcAticacao);
 }
 
-double calculoPerceptron(Perceptron *perceptron, double *entrada, int numEntradas, double funcAticacao(double entrada))
+struct Array calculoFuncaoAtivacao(struct Array array, double funcAticacao(double entrada))
 {
     /*
-     Calcula a saida de um unico perceptron com base na entrada,
      aplicando a funcao de ativacao como parametro.
 
      resultado = funcAticacao(entrada[0] * pesos[0] + entrada[1] * pesos[1] + ... + entrada[n-1] * pesos[n-1]).
 
      retorna apenas o resultado de um perceptron.
      */
-    double soma = 0.0;
-    for(int i = 0; i < numEntradas; i++)
+    for(int i = 0; i < array.size; i++)
     {
-        soma += (perceptron->size == 0) ? entrada[i] : (entrada[i] * perceptron->pesos[i]);
+        array.data[i] = funcAticacao(array.data[i]);
     }
-    perceptron->entrada = (numEntradas > 0) ? entrada[numEntradas - 1] : 0.0;
-    return funcAticacao(soma);
+    return array;
 }
 
 void mostrarArray(struct Array *entrada)
@@ -54,10 +55,7 @@ void mostrarArray(struct Array *entrada)
     for (int i = 0; i < entrada->size; i++) { printf("%lf\n", entrada->data[i]); }
 }
 
-struct Array newArray(int size)
-{
-    return  (struct Array){.size = size, .data = malloc(sizeof(double) * size)};
-}
+struct Array newArray(int size) { return  (struct Array){.size = size, .data = calloc(size, sizeof(double))};}
 
 void freeCamada(Camada *camada)
 {
