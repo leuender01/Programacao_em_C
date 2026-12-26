@@ -25,6 +25,7 @@ void mostrarPerceptron(Perceptron *perceptron)
 {
     printf("ultima entrada = %lf \n", perceptron->entrada);
     printf("delta = %lf \n", perceptron->delta);
+    printf("bias = %lf \n", perceptron->bies);
     for (int i = 0; i < perceptron->size; i++) {
         printf(" %.3lf ", perceptron->pesos[i]);
     }

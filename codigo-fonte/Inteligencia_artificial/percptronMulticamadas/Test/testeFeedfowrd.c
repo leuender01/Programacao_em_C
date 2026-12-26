@@ -15,7 +15,7 @@ TEST_CASE(pass)
         .data = entradas
     };
 
-    RedeNeural p = newRedeNeural(0.5, 0.1, 0,3,  Array);
+    RedeNeural p = newRedeNeural(0.5, 0.1, 0.6,3,  Array);
     struct Array saida = feedforward(&p, &entrada);
     mostrarRede(&p);
     mostrarArray(&saida);
@@ -42,13 +42,14 @@ TEST_CASE(back)
         .size = 2,
         .data = entradas
     };
-    RedeNeural p = newRedeNeural(0.5, 0.1, 0,3,  Array);
+    RedeNeural p = newRedeNeural(0.5, 0.1, 0.5,3,  Array);
     struct Array saida = feedforward(&p, &entrada);
     backpropagation(&p, &entrada, (struct Array *)&alvos, diferenca);
     mostrarRede(&p);
     mostrarArray(&saida);
     freeRede(&p);
     free(saida.data);
+    free(entradas);
     TESTE_PASS()
 }
 
