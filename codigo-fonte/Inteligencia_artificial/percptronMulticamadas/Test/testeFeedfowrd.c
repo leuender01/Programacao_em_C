@@ -1,7 +1,6 @@
 #include "../salvarDados.h"
 #include "testes/testes.h"
 
-
 TEST_CASE(pass)
 {
     MESSAGE("TESTANDO FEEDFOWORD")
@@ -123,4 +122,4 @@ TEST_CASE(readR)
     TESTE_PASS()
 }
 
-TEST_SUITE(save)
+TEST_SUITE(save, readR)

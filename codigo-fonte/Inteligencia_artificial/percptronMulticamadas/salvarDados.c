@@ -7,7 +7,7 @@
 
 void salvarData(RedeNeural *rede)
 {
-    FILE *fd = fopen("percptron.vd","w");
+    FILE *fd = fopen("percptron.vd","wb");
     RedeNeural copyrede = *rede;
     copyrede.camadas = NULL;
     fwrite(&copyrede, sizeof(RedeNeural), 1 , fd);
@@ -29,7 +29,7 @@ void salvarData(RedeNeural *rede)
 
 RedeNeural lerData()
 {
-    FILE *fd = fopen("percptron.vd", "r");
+    FILE *fd = fopen("percptron.vd", "rb");
     RedeNeural rede;
     fread(&rede, sizeof(RedeNeural), 1, fd);
     printf("size %d, taxaAprendizado %lf, amostra %lf\n", rede.size, rede.taxaAprendizado, rede.amostra);
@@ -38,7 +38,7 @@ RedeNeural lerData()
     {
         Camada camadaAtual = {0};
         fread(&camadaAtual, sizeof(Camada), 1, fd); 
-        camadaAtual.perceptrons = malloc(camadaAtual.size);
+        camadaAtual.perceptrons = malloc(sizeof(Perceptron) * camadaAtual.size);
         for(int j = 0; j < camadaAtual.size; j++)
         {
             Perceptron perceptronAtual = {0};
