@@ -1,6 +1,7 @@
 #include "../RedeNeural.h"
 #include "testes/testes.h"
 
+
 TEST_CASE(pass)
 {
     int Array[3]  = {2,3, 1 };
@@ -19,9 +20,9 @@ TEST_CASE(pass)
         .data = alvo
 
     };
-    RedeNeural p = newRedeNeural(0.1, 0.1, 0,3,  Array);
-    mostrarRede(&p);
+    RedeNeural p = newRedeNeural(0.5, 0.1, 0,3,  Array);
     struct Array saida = feedforward(&p, &entrada);
+    mostrarRede(&p);
     mostrarArray(&saida);
     freeRede(&p);
     free(saida.data);
