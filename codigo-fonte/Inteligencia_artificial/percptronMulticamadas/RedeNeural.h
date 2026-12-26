@@ -16,5 +16,6 @@ void freeRede(RedeNeural *rede);
 struct Array feedforward(RedeNeural *redeNeural, struct Array *entrada);
 void backpropagation(RedeNeural *redeNeural, struct Array *entrada, struct Array *alvo, double (*calculoErro)(double entrada, double alvo));
 double diferenca(double entrada, double alvo);
+void treinar(RedeNeural *rede, const struct Array entradas[], const struct Array *alvo, const int size, const int epoca);
 
 #endif
